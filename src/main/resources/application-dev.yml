@@ -1,0 +1,51 @@
+server:
+  port: 5555
+
+app:
+  jwt:
+    secret-key: "RXlKbGJXRnBiQ0k2SW5SaGRHVXRjR3hsYmlJNklqSTBOakE0TkRBek5UVTRPU3dpYVdGMElqb3hOVEl6TXpFd016TTNOakFpTENKcFlYUWlPakV3TnpNek5qTTNNakU1Z3lJc0ltVjRjQ0k2TVRVMk16YzBNR0k1WlRReE1HTmtNbUl4TVRJMlpHVTFNVEF6T1RVNFlpSXNJbWx1ZEdWNGRDSTZJbXhwYm1WamRDOTJhV0YwSWl3aWFXRjBJam94TmpneE1ETXdNakl3TENKcFlYUWlPakV3TWpJM01EQXdPRGcwTENKcFlYUWlPakV3TXpBek56ZzNORE0xTENKcFlYUWlPakV3TURjeE1EQXdOamczZ2lKOS5BbU5hbEdZeTVHRUhvYURVUlVKRXlDaThVZldDb29zeEM="
+    access-token-expiration: 900000     #(86400000=1gün)(900000=15dəq)(60000=1dəq)
+    refresh-token-expiration: 604800000   # 7 gün
+    refresh-token-path: "/api/v1/auth/refresh"
+    #issuer: "portfoliapi"
+    #audience: "portfoliapi-users"
+    #tokenPrefix: "Bearer "
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:9922/PortfolioAPI
+    username: user
+    password: password
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+    properties:
+      hibernate:
+
+    open-in-view: false
+  liquibase:
+    change-log: db/changelog/db.changelog-master.yaml
+  data:
+    web:
+      pageable:
+        default-page-size: 5
+        max-page-size: 20
+      locale: en
+      locale-resolver: accept-header
+  messages:
+    basename: messages
+    encoding: UTF-8
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: kanange-ab107@code.edu.az
+    password: nekatnlrnukmtkar
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+    default-encoding: UTF-8
