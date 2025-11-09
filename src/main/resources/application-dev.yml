@@ -41,7 +41,7 @@ spring:
     host: smtp.gmail.com
     port: 587
     username: kanange-ab107@code.edu.az
-    password: nekatnlrnukmtkar
+    password: 
     properties:
       mail:
         smtp:
